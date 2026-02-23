@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kosmetika Ónimleri</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+      padding: 20px;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    .product-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .product-card {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 220px;
+      text-align: center;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .product-card img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+    .product-card:hover img {
+      transform: scale(1.1);
+    }
+    .product-info {
+      display: none;
+      margin-top: 10px;
+      text-align: left;
+      font-size: 14px;
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .cart {
+      margin-top: 40px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .order-form {
+      display: none;
+      margin-top: 20px;
+    }
+    .order-form input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .order-form button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .order-form button:hover {
+      background-color: #45a049;
+    }
+    .message {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 15px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Kosmetika Ónimleri</h1>
+
+<div class="product-container">
+
+  <!-- Super Stay Tonalka -->
+  <div class="product-card" onclick="addToCart('Super Stay Tonalka', 300000)">
+    <img src="c:/Users/user/Pictures/tonalka.avif" alt="Super Stay Tonalka">
+    <h3>Super Stay Tonalka</h3>
+    <div class="product-info">
+      <p><b>Summasi:</b> 300 000 so'm</p>
+      <p><b>Wazıypası:</b> Júz reńin tegislew, aǵartıw ushun/p>
+      <p><b>Mamleket:</b> Rossiya</p>
+    </div>
+  </div>
+
+  <!-- Airspun Pudra -->
+  <div class="product-card" onclick="addToCart('Airspun Pudra', 150000)">
+    <img src="c:/Users/user/Pictures/pudra.avif" alt="Airspun Pudra">
+    <h3>Airspun Pudra</h3>
+    <div class="product-info">
+      <p><b>Summasi:</b> 150 000 so'm</p>
+      <p><b>Wazıypası:</b> Mat effekt beretuǵın bet untaǵi</p>
+      <p><b>Mamleket:</b> Germaniya</p>
+    </div>
+  </div>
+
+  <!-- Pomada Dior -->
+  <div class="product-card" onclick="addToCart('Pomada Dior', 85000)">
+    <img src="c:/Users/user/Pictures/pomadaaa.jpg" alt="Pomada Dior">
+    <h3>Pomada Dior</h3>
+    <div class="product-info">
+      <p><b>Summasi:</b> 85 000 so'm</p>
+      <p><b>Wazıypası:</b> Eringe reń beretuǵın kosmetika</p>
+      <p><b>Mamleket:</b> Italiya</p>
+    </div>
+  </div>
+
+  <!-- Lak Tirnoq -->
+  <div class="product-card" onclick="addToCart('Lak Tirnoq', 55000)">
+    <img src="c:/Users/user/Pictures/lak.jpg" alt="Lak Tirnoq">
+    <h3>Lak Tirnoq</h3>
+    <div class="product-info">
+      <p><b>Summasi</b> 55 000 so'm</p>
+      <p><b>Wazıypası:</b> Tırnaqlardı boyaw ushın</p>
+      <p><b>Mamleket:</b> Tailand</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="cart">
+  <h2>Korzina</h2>
+  <div id="cart-items"></div>
+  <button onclick="showOrderForm()">Buyırtpa beriw</button>
+
+  <div class="order-form" id="order-form">
+    <h3>Buyurtma berish</h3>
+    <input type="text" id="name" placeholder="Atıńız" required>
+    <input type="text" id="phone" placeholder="Telefon nomeriniz" required>
+    <input type="text" id="address" placeholder="Adresińiz" required>
+    <input type="number" id="quantity" placeholder="Neshe dana" required min="1">
+    <button onclick="submitOrder()">Buyurtma berish</button>
+    <button onclick="cancelOrder()" style="background-color:#f44336;">Bıykarlaw</button>
+    <p class="message" id="order-message"></p>
+  </div>
+</div>
+
+<script>
+  const cartItems = [];
+
+  function addToCart(name, price) {
+    cartItems.push({ name, price });
+    displayCart();
+  }
+
+  function displayCart() {
+    const cartDiv = document.getElementById('cart-items');
+    cartDiv.innerHTML = '';
+    cartItems.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `<span>${item.name}</span><span>${item.price.toLocaleString()} so'm</span>`;
+      cartDiv.appendChild(div);
+    });
+  }
+
+  function showOrderForm() {
+    document.getElementById('order-form').style.display = 'block';
+  }
+
+  function submitOrder() {
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const address = document.getElementById('address').value;
+    const quantity = document.getElementById('quantity').value;
+
+    if (!name || !phone || !address || !quantity) {
+      alert("Iltimos, barcha maydonlarni to'ldiring!");
+      return;
+    }
+
+    document.getElementById('order-message').textContent =
+      "Buyurtmangiz qabul qilindi. Siz bilan bog'lanamiz!";
+    
+    document.getElementById('order-form').reset();
+    cartItems.length = 0;
+    displayCart();
+  }
+
+  function cancelOrder() {
+    document.getElementById('order-form').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
+
+
